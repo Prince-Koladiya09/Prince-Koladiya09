@@ -1,362 +1,192 @@
-<div align="center">
+<!-- trace:request:start -->
+# Prince Koladiya
 
-<img width="100%" src="assets/header.svg" alt="Prince Koladiya - ML Engineer, Data Scientist, Backend Developer"/>
+I build full-stack applications where the hard part happens after you click — reserving a seat, processing a job or checking an AI answer.
 
-<br/>
+<picture>
+<source media="(max-width: 520px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/hero-mobile-dark-still.svg">
+<source media="(max-width: 520px) and (prefers-reduced-motion: reduce)" srcset="assets/trace/hero-mobile-light-still.svg">
+<source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="assets/trace/hero-mobile-dark.svg">
+<source media="(max-width: 520px)" srcset="assets/trace/hero-mobile-light.svg">
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/hero-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/hero-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/hero-dark.svg">
+<img width="100%" src="assets/trace/hero-light.svg" alt="Prince Koladiya · Full-stack software engineer · Example seat booking from browser through API and lock to confirmation">
+</picture>
 
-<a href="https://linkedin.com/in/prince-koladiya-47782727a"><img src="https://img.shields.io/badge/LinkedIn-0F1724?style=for-the-badge&logo=linkedin&logoColor=7FB8E6&labelColor=0F1724&color=0F1724"/></a>
-<a href="https://github.com/Prince-Koladiya09"><img src="https://img.shields.io/badge/GitHub-0F1724?style=for-the-badge&logo=github&logoColor=E0566B&labelColor=0F1724&color=0F1724"/></a>
-<a href="mailto:pkoladiya6@gmail.com"><img src="https://img.shields.io/badge/Email-0F1724?style=for-the-badge&logo=gmail&logoColor=F2A65A&labelColor=0F1724&color=0F1724"/></a>
-<img src="https://komarev.com/ghpvc/?username=Prince-Koladiya09&color=7FB8E6&style=for-the-badge&label=PROFILE+VIEWS&labelColor=0F1724"/>
+[Projects](#projects)  ·  [Freelance](#freelance)  ·  [Contact](#contact)
 
-<br/><br/>
+Full-stack software engineer · Backend systems  /  Distributed processing  /  Applied AI
+<!-- trace:request:end -->
 
-<img src="https://img.shields.io/badge/AMAZON_ML_SUMMER_SCHOOL-2026-0F1724?style=flat-square&logo=amazon&logoColor=7FB8E6&labelColor=0F1724&color=7FB8E6"/>
-<img src="https://img.shields.io/badge/OPEN_TO-INTERNSHIPS_%26_COLLABS-0F1724?style=flat-square&labelColor=0F1724&color=E0566B"/>
-<img src="https://img.shields.io/badge/BASED_IN-INDIA-0F1724?style=flat-square&labelColor=0F1724&color=F2A65A"/>
+<!-- trace:route:start -->
+## Route
 
-</div>
+**02 / Tools across projects**
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
+<picture>
+<source media="(max-width: 520px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/route-mobile-dark-still.svg">
+<source media="(max-width: 520px) and (prefers-reduced-motion: reduce)" srcset="assets/trace/route-mobile-light-still.svg">
+<source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="assets/trace/route-mobile-dark.svg">
+<source media="(max-width: 520px)" srcset="assets/trace/route-mobile-light.svg">
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/route-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/route-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/route-dark.svg">
+<img width="100%" src="assets/trace/route-light.svg" alt="API connections across separate project stacks">
+</picture>
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%E2%9A%A1%20FEATURED%20%E2%80%94%20LATEST%20BUILDS&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-</div>
+**Clients** React · React Native  
+**Services** Fastify · Express  
+**Data** PostgreSQL · Redis  
+**Messaging** RabbitMQ · WebSocket  
+**Operations** Docker
+<!-- trace:route:end -->
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<!-- trace:projects:start -->
+## Projects
 
-### 🎫 Ticket Hub &nbsp; ![new](https://img.shields.io/badge/NEW-E0566B?style=flat-square&labelColor=0F1724)
+**03 / Build**
 
-A **full-stack ticketing platform** built around clean workflows, secure access, and a scalable API layer. <!-- VERIFY: replace with a 1-line description from your repo README -->
+### [TicketHub](https://github.com/Prince-Koladiya09/Ticket_Hub)
 
-- 🎟️ Ticket lifecycle: create → assign → track → close <!-- VERIFY -->
-- 🔐 Authentication & role-based access <!-- VERIFY -->
-- ⚡ REST API with a clean, modular structure <!-- VERIFY -->
-- 📊 Dashboard / status tracking <!-- VERIFY -->
+**Can two people hold the same seat?** A Redis Lua script checks every seat before locking any. One conflict rejects the whole group. The live map updates over sockets, and abandoned holds expire after five minutes by default.
 
-`Node.js` `Express` `MongoDB` `React` <!-- VERIFY: update to your real stack -->
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/Ticket_Hub-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/Ticket_Hub-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/Ticket_Hub-dark.svg">
+<img width="100%" src="assets/trace/Ticket_Hub-light.svg" alt="A + B → Lua lock → A holds → B blocked">
+</picture>
 
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=7FB8E6)](https://github.com/Prince-Koladiya09/Ticket_Hub)
+React · Node.js · Redis · Socket.IO  ·  [Inspect source](https://github.com/Prince-Koladiya09/Ticket_Hub/blob/main/server/src/modules/booking/seatLock.service.js)
 
-</td>
-<td width="50%" valign="top">
+### [Distributed Job Queue](https://github.com/Prince-Koladiya09/Distributed_job_queue)
 
-### 🤖 Hiver Support Agent &nbsp; ![new](https://img.shields.io/badge/NEW-E0566B?style=flat-square&labelColor=0F1724)
+**Where did my job go?** Fastify accepts work and a worker claims it from Redis. PostgreSQL records transitions for inspection. React gets updates over WebSocket. Capped backoff delays retries, and jobs that exhaust them enter the dead-letter queue.
 
-An **evaluation-first AI customer-support agent** built for the Hiver SDE Intern take-home, working on real customer-support tweets.
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/Distributed_job_queue-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/Distributed_job_queue-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/Distributed_job_queue-dark.svg">
+<img width="100%" src="assets/trace/Distributed_job_queue-light.svg" alt="Fastify → Redis → Worker → Live UI">
+</picture>
 
-- 🧭 **Classifies** customer intent into a defined taxonomy
-- ✍️ **Drafts replies** grounded in how the brand resolved similar cases
-- 🚦 **Auto-handle vs escalate** decision with a stated reason
-- 🧪 **Golden-set evaluation** with metrics and failure-mode analysis
+Fastify · Redis · PostgreSQL · React  ·  [Inspect source](https://github.com/Prince-Koladiya09/Distributed_job_queue/blob/main/packages/worker/src/process.js)
 
-`Python` `scikit-learn` `Embeddings / Retrieval` `LLM APIs` <!-- VERIFY: update to your real stack -->
+### [ResolveAI](https://github.com/Prince-Koladiya09/ResolveAI)
 
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=E0566B&labelColor=0F1724&color=E0566B)](https://github.com/Prince-Koladiya09/hiver_support_agent)
+**Which source backs this reply?** A support agent compares the draft with a source revision before recording a decision. Human review adds a step and leaves an audit trail. This local demo never sends the message.
 
-</td>
-</tr>
-</table>
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/ResolveAI-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/ResolveAI-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/ResolveAI-dark.svg">
+<img width="100%" src="assets/trace/ResolveAI-light.svg" alt="Ticket → Revision → Review → Record">
+</picture>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
+Python · FastAPI · React  ·  [Inspect source](https://github.com/Prince-Koladiya09/ResolveAI/blob/main/apps/api/reviews.py)
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%A7%A0%20WHOAMI&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-</div>
+### [RetailIQ](https://github.com/Prince-Koladiya09/RetailIQ)
 
-<div align="center">
-<img src="assets/whoami.svg" width="100%" alt="whoami - Prince Koladiya"/>
-</div>
+**Which data produced this forecast?** Analysts can trace a run to a dataset version. Background jobs separate computation from the dashboard. Model approval adds a checkpoint before use. Historical sales are observations, while forecasts are estimates.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/RetailIQ-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/RetailIQ-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/RetailIQ-dark.svg">
+<img width="100%" src="assets/trace/RetailIQ-light.svg" alt="Snapshot → Job → Approval → Forecast">
+</picture>
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%93%88%20LIVE%20STATS&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
+Python · FastAPI · React  ·  [Inspect source](https://github.com/Prince-Koladiya09/RetailIQ/blob/main/retailiq/routes.py)
 
-<img height="175" src="https://github-readme-stats.vercel.app/api?username=Prince-Koladiya09&show_icons=true&hide_border=false&border_color=25324D&bg_color=0B1220&title_color=7FB8E6&icon_color=E0566B&text_color=E6EAF2&ring_color=F2A65A&border_radius=14"/>
-<img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Prince-Koladiya09&layout=compact&hide_border=false&border_color=25324D&bg_color=0B1220&title_color=7FB8E6&text_color=E6EAF2&border_radius=14"/>
+### [RepoMind](https://github.com/Prince-Koladiya09/RepoMind)
 
-<img src="https://streak-stats.demolab.com?user=Prince-Koladiya09&background=0B1220&ring=7FB8E6&fire=E0566B&currStreakLabel=7FB8E6&sideLabels=E6EAF2&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9AA7BD&stroke=25324D&border=25324D&hide_border=false"/>
+**What breaks if I change this function?** This developer tool indexes JavaScript and TypeScript locally. Follow dependencies back to source before changing a symbol. The index gives reviewers a starting point, but runtime behavior still needs tests.
 
-<img src="https://github-profile-trophy.vercel.app/?username=Prince-Koladiya09&theme=onedark&no-frame=true&no-bg=true&column=7&margin-w=12"/>
-</div>
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/RepoMind-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/RepoMind-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/RepoMind-dark.svg">
+<img width="100%" src="assets/trace/RepoMind-light.svg" alt="Source → Index → Callers → Evidence">
+</picture>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
+Node.js · TypeScript  ·  [Inspect source](https://github.com/Prince-Koladiya09/RepoMind/blob/main/packages/core/changes.ts)
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%92%BC%20EXPERIENCE&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-</div>
+### [InkSpace](https://github.com/Prince-Koladiya09/inkspace)
 
-### ⚙️ Backend Developer @ YouthQit *(Remote, India | 2026 – Present)*
+**When will a new post appear in search?** The CMS publishes an event through RabbitMQ. A search consumer indexes the post in Elasticsearch. Publishing can finish before indexing, so a new post may briefly be missing from results.
 
-> Backend developer for **YouthQit**, a B2B wholesale platform live on both the **Google Play Store** and **Apple App Store**, serving real client transactions in production.
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/inkspace-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/inkspace-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/inkspace-dark.svg">
+<img width="100%" src="assets/trace/inkspace-light.svg" alt="Post → RabbitMQ → Index → Search">
+</picture>
 
-<div align="center">
+Node.js · RabbitMQ · Elasticsearch  ·  [Inspect source](https://github.com/Prince-Koladiya09/inkspace/blob/main/search-service/src/config/rabbitmq.js)
 
-| 💰 Revenue Tracked | 📦 Units Sold | 🧾 Orders | 🏪 Live Client | 📱 Platforms |
-|:---:|:---:|:---:|:---:|:---:|
-| **₹9.5L+** | **560+** | **40+ / 3 months** | **Raghav Enterprises** | **Play Store + App Store** |
+**More work**  
+[hiver&#95;support&#95;agent](https://github.com/Prince-Koladiya09/hiver_support_agent) · [PairsEdge](https://github.com/Prince-Koladiya09/PairsEdge) · [demand&#95;forecast](https://github.com/Prince-Koladiya09/demand_forecast) · [resume&#95;sceener](https://github.com/Prince-Koladiya09/resume_sceener) · [mf-analytics](https://github.com/Prince-Koladiya09/mf-analytics) · [B2B-RFP-Agent](https://github.com/Prince-Koladiya09/B2B-RFP-Agent) · [snip&#95;url](https://github.com/Prince-Koladiya09/snip_url)
+<!-- trace:projects:end -->
 
-</div>
+<!-- trace:freelance:start -->
+## Freelance
 
-<details open>
-<summary><b>▸ What I built</b></summary>
-<br/>
+**04 / Deliver**
 
-- 🏗️ Architected and delivered a **production B2B wholesale e-commerce platform** end-to-end, from system design through deployment, covering multi-vendor catalogue management, order lifecycle tracking, and buyer-seller workflows.
-- 📊 Built a **Reports & Analytics module** with SKU-level product breakdowns and one-click **Excel export** for client-side reporting.
-- 🔐 Implemented a **multi-layer authentication & authorization system** using **Firebase Phone OTP** verification and **JWT-based RBAC**, distinguishing admin, seller, and buyer roles.
-- ☁️ Deployed and maintained the backend on **AWS Lightsail** with environment-based configuration management, **AWS S3** for secure media storage, **PDFKit** for automated invoice generation, and a **CI/CD pipeline** for automated testing and deployment on every push to `main`.
+### YouthQit · B2B wholesale platform
 
-**Stack:** `Node.js` `Express.js` `MongoDB` `Mongoose` `AWS Lightsail` `AWS S3` `PDFKit` `JWT` `Firebase Admin`
+**From bulk orders on mobile to fulfillment on the web.**
 
-</details>
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/delivery-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/delivery-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/delivery-dark.svg">
+<img width="100%" src="assets/trace/delivery-light.svg" alt="Buyer → Bulk order → Staff">
+</picture>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
+I worked on the backend as a freelance developer. Buyers browse a catalog and place bulk orders on mobile. Staff use the web dashboard to manage products, orders, invoices and staff access.
 
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%E2%9A%A1%20TECH%20STACK&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
+React Native · React / Vite / MUI · Node.js · Express · MongoDB
 
-#### 🤖 AI · ML · NLP · Agents
+[Need a custom ordering system or an internal dashboard? Let’s talk.](mailto:pkoladiya6@gmail.com)
+<!-- trace:freelance:end -->
 
-<img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow&theme=dark&perline=6"/>
+<!-- trace:activity:start -->
+## Activity
 
-<br/>
+**05 / Observe**
 
-![LangChain](https://img.shields.io/badge/LangChain-0F1724?style=flat-square&logo=langchain&logoColor=7FB8E6&labelColor=0F1724&color=25324D)
-![LangGraph](https://img.shields.io/badge/LangGraph-0F1724?style=flat-square&labelColor=0F1724&color=25324D)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-0F1724?style=flat-square&logo=scikit-learn&logoColor=F7931E&labelColor=0F1724&color=25324D)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-0F1724?style=flat-square&logoColor=FFD21E&labelColor=0F1724&color=25324D)
-![FAISS](https://img.shields.io/badge/FAISS-0F1724?style=flat-square&labelColor=0F1724&color=25324D)
-![Pydantic](https://img.shields.io/badge/Pydantic-0F1724?style=flat-square&logo=pydantic&logoColor=E92063&labelColor=0F1724&color=25324D)
+<picture>
+<source media="(max-width: 520px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/chart-mobile-dark-still.svg">
+<source media="(max-width: 520px) and (prefers-reduced-motion: reduce)" srcset="assets/trace/chart-mobile-light-still.svg">
+<source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="assets/trace/chart-mobile-dark.svg">
+<source media="(max-width: 520px)" srcset="assets/trace/chart-mobile-light.svg">
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/chart-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/chart-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/chart-dark.svg">
+<img width="100%" src="assets/trace/chart-light.svg" alt="28 complete UTC days of author commits in featured projects and public repository totals">
+</picture>
 
-#### 🧪 Evaluation · Retrieval · Support Automation
+Local chart counts daily commits on featured default branches. Repository and star totals exclude forks. This is a subset of public activity.
 
-![Intent Classification](https://img.shields.io/badge/Intent_Classification-0F1724?style=flat-square&labelColor=0F1724&color=F2A65A)
-![TF-IDF](https://img.shields.io/badge/TF--IDF-0F1724?style=flat-square&labelColor=0F1724&color=F2A65A)
-![Embeddings](https://img.shields.io/badge/Embeddings_%26_Semantic_Search-0F1724?style=flat-square&labelColor=0F1724&color=F2A65A)
-![Grounded Generation](https://img.shields.io/badge/Grounded_Reply_Generation-0F1724?style=flat-square&labelColor=0F1724&color=F2A65A)
-![Escalation Routing](https://img.shields.io/badge/Escalation_Routing-0F1724?style=flat-square&labelColor=0F1724&color=F2A65A)
-![Golden Sets](https://img.shields.io/badge/Golden_Set_Evaluation-0F1724?style=flat-square&labelColor=0F1724&color=E0566B)
-![LLM Judge](https://img.shields.io/badge/LLM--as--Judge-0F1724?style=flat-square&labelColor=0F1724&color=E0566B)
-![Failure Analysis](https://img.shields.io/badge/Failure_Mode_Analysis-0F1724?style=flat-square&labelColor=0F1724&color=E0566B)
+<picture>
+<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/trace/snake-dark-still.svg">
+<source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/snake-light-still.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/trace/snake-dark.svg">
+<img width="100%" src="assets/trace/snake-light.svg" alt="Public activity snake. Static fallback shows up to four featured commits per day">
+</picture>
+<!-- trace:activity:end -->
 
-#### 🌐 Backend · APIs · Frontend
+<!-- trace:contact:start -->
+## Contact
 
-<img src="https://skillicons.dev/icons?i=nodejs,express,fastapi,react,ts,js&theme=dark&perline=9"/>
+**06 / Connect**
 
-<br/>
+Based in India · Amazon ML Summer School 2026 · Open to internships and collaborations.
 
-![REST](https://img.shields.io/badge/REST_API-0F1724?style=flat-square&labelColor=0F1724&color=7FB8E6)
-![GraphQL](https://img.shields.io/badge/GraphQL-0F1724?style=flat-square&logo=graphql&logoColor=E10098&labelColor=0F1724&color=25324D)
-![JWT](https://img.shields.io/badge/JWT-0F1724?style=flat-square&logo=jsonwebtokens&logoColor=white&labelColor=0F1724&color=25324D)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-0F1724?style=flat-square&logo=rabbitmq&logoColor=FF6600&labelColor=0F1724&color=25324D)
-![WebSockets](https://img.shields.io/badge/WebSockets-0F1724?style=flat-square&labelColor=0F1724&color=7FB8E6)
-![RBAC](https://img.shields.io/badge/Auth_%26_RBAC-0F1724?style=flat-square&labelColor=0F1724&color=7FB8E6)
+[Engineering opportunities](https://linkedin.com/in/prince-koladiya-47782727a) · [Freelance inquiries](mailto:pkoladiya6@gmail.com)
 
-#### 🗄️ Databases · Cloud · DevOps
+[GitHub](https://github.com/Prince-Koladiya09) · [LinkedIn](https://linkedin.com/in/prince-koladiya-47782727a) · [pkoladiya6@gmail.com](mailto:pkoladiya6@gmail.com)
+<!-- trace:contact:end -->
 
-<img src="https://skillicons.dev/icons?i=mongodb,mysql,postgres,redis,aws,docker,nginx,git,github&theme=dark&perline=9"/>
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
-
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%94%A5%20MORE%20PROJECTS&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-
-<sub><i>Where algorithms meet creativity and ideas become shipped products — click to expand</i></sub>
-</div>
-
-<details>
-<summary><b>🤝 PairEdge — Collaborative Coding & Interview Prep Platform</b></summary>
-<br/>
-
-> A **real-time collaborative platform** built for pair programming and technical interview practice, pairing developers together in a shared, low-latency coding environment.
-
-- 👥 Real-time synchronized code editor for two or more collaborators
-- 🎙️ Session-based rooms with role assignment (interviewer / candidate)
-- 📝 Shared notes and problem-statement panel alongside the live editor
-- ⚡ Low-latency sync built on WebSockets for a smooth pairing experience
-
-**Stack:** `Node.js` `WebSockets` `React` `MongoDB`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/pairedge)
-
-</details>
-
-<details>
-<summary><b>📰 InkSpace — Microservices Blog Platform</b></summary>
-<br/>
-
-> A **production-grade microservices CMS** with 11 independent services, engineered for high availability and asynchronous, event-driven content processing.
-
-- 🧩 **11 independent microservices** implementing the **circuit breaker pattern** and **distributed tracing**, achieving **99.9% uptime** across 5 databases and message queues
-- ⚙️ **Event-driven architecture** using **RabbitMQ** for asynchronous post indexing
-- ⚡ **72% reduction in API response latency**, with zero data loss via durable queues and automatic failover
-- 🔍 Full-text search powered by Elasticsearch, media storage via MinIO
-
-**Stack:** `Node.js` `Next.js` `Express` `MongoDB` `PostgreSQL` `Elasticsearch` `RabbitMQ` `MinIO` `Docker` `AWS`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/inkspace)
-
-</details>
-
-<details>
-<summary><b>📈 Demand Forecasting & Inventory Optimization</b></summary>
-<br/>
-
-> An **LSTM quantile regression** forecasting system paired with a **newsvendor inventory optimization** model, built on real-world retail data.
-
-- 📊 Forecasts demand at **P10 / P50 / P90** quantiles using LSTM-based quantile regression
-- 💹 Cuts **forecast error by 15%** on Rossmann / M5 retail benchmark datasets
-- 🔁 Automated data preprocessing & augmentation pipelines, reducing manual effort by **60%** and doubling experimentation throughput
-- 📦 Combines forecasts with a newsvendor model to recommend optimal inventory levels
-
-**Stack:** `Python` `PyTorch` `SARIMA` `Statsmodels` `SciPy` `Pandas` `NumPy`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/demand-forecasting)
-
-</details>
-
-<details>
-<summary><b>📄 Resume Screener — AI-Powered Candidate Matching</b></summary>
-<br/>
-
-> An **AI-driven resume screening tool** that parses resumes and ranks candidates against a job description using semantic similarity and LLM-based reasoning.
-
-- 📥 Parses resumes (PDF/DOCX) into structured candidate profiles
-- 🧠 Uses embedding-based semantic matching plus an LLM scoring layer to rank candidates against a job description
-- 🏷️ Highlights matched skills, gaps, and a fit score per candidate
-- 📤 Exports ranked shortlists for recruiters
-
-**Stack:** `Python` `FastAPI` `LangChain` `OpenAI/Anthropic APIs` `FAISS`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/resume-screener)
-
-</details>
-
-<details>
-<summary><b>💹 MF Analyst — Mutual Fund Analysis Tool</b></summary>
-<br/>
-
-> A **mutual fund analysis dashboard** that pulls fund data and surfaces performance, risk, and comparison insights for investors.
-
-- 📈 Tracks NAV trends, returns (CAGR/XIRR), and volatility across selected mutual funds
-- ⚖️ Side-by-side fund comparison with risk-adjusted return metrics
-- 📊 Interactive charts for historical performance and category benchmarking
-- 🗂️ Data pipeline for ingesting and cleaning fund data on a schedule
-
-**Stack:** `Python` `Pandas` `Streamlit/React` `REST APIs`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/mf-analyst)
-
-</details>
-
-<details>
-<summary><b>🤖 B2B RFP Agent — LLM-Powered Proposal Assistant</b></summary>
-<br/>
-
-> An **agentic RAG system** that reads incoming B2B RFP documents and drafts structured, requirement-aligned proposal responses.
-
-- 📑 Ingests RFP documents and extracts requirements, deadlines, and evaluation criteria
-- 🔎 Retrieves relevant past proposal content via a RAG pipeline to ground draft responses
-- ✍️ Auto-generates a structured first-draft proposal mapped section-by-section to RFP requirements
-- 🔁 Multi-step agent workflow with human-in-the-loop review before final export
-
-**Stack:** `Python` `LangGraph` `FAISS` `FastAPI` `LLM APIs`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/b2b-rfp-agent)
-
-</details>
-
-<details>
-<summary><b>✂️ SnipURL — Smart URL Shortener</b></summary>
-<br/>
-
-> A **full-stack URL shortening service** with 10+ production-ready features, deployed on production-grade AWS infrastructure.
-
-- 🔗 JWT and GitHub OAuth authentication, TTL-based link expiry, password-protected links
-- 📊 Real-time click analytics with 7-day trend charts
-- 📤 Bulk CSV upload and automated SMTP email digests
-- ☁️ AWS infrastructure with EC2 + PM2, S3 + CloudFront CDN, Nginx reverse proxy, and GitHub Actions CI/CD for **zero-downtime rolling deployments** and **99.9% uptime monitoring**
-
-**Stack:** `React` `Node.js` `Express.js` `MongoDB` `AWS (EC2, S3, CloudFront)` `Nginx` `PM2` `GitHub Actions` `JWT` `SMTP`
-
-[![Source](https://img.shields.io/badge/VIEW_SOURCE-0F1724?style=for-the-badge&logo=github&logoColor=7FB8E6&labelColor=0F1724&color=25324D)](https://github.com/Prince-Koladiya09/snip_url)
-
-</details>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
-
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%A7%A9%20EXPERTISE%20MATRIX&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-
-| Domain | Proficiency | Highlights |
-|---|:---:|---|
-| 🔧 Backend & API Design | ⭐⭐⭐⭐⭐ | Node.js, Express, FastAPI, REST, GraphQL, JWT |
-| ☁️ Cloud & DevOps | ⭐⭐⭐⭐⭐ | AWS (S3, EC2, Lightsail, CloudFront), Docker, CI/CD |
-| 🤖 LLMs & Agentic AI | ⭐⭐⭐⭐ | RAG pipelines, LangChain, LangGraph, FAISS, BM25, grounded generation |
-| 🧪 AI Evaluation & Support Automation | ⭐⭐⭐⭐ | Intent classification, escalation routing, golden sets, LLM-as-judge |
-| 🧠 Applied Deep Learning | ⭐⭐⭐⭐ | LSTM forecasting, RNNs, Transformers, PyTorch |
-| 🗄️ Databases & Data Modeling | ⭐⭐⭐⭐ | MongoDB, MySQL, PostgreSQL, Redis, schema design |
-| 🧱 Distributed Systems | ⭐⭐⭐⭐ | Microservices, event-driven architecture, RabbitMQ |
-| 📊 Data Science & Analytics | ⭐⭐⭐⭐ | Pandas, NumPy, Scikit-learn, forecasting, reporting |
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
-
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%8F%86%20ACHIEVEMENTS&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-</div>
-
-### 🥇 Amazon ML Summer School 2026 — Amazon India
-
-> Selected as **1 of ~3,000 students nationwide out of over 300,000 applicants (~1% acceptance rate)** for Amazon India's highly competitive, merit-based **Amazon ML Summer School 2026**.
-
-- 📚 Completed coursework in **supervised learning** (regression, classification, ensemble methods) and **unsupervised learning** (clustering, PCA-based dimensionality reduction)
-- 🔁 Studied **sequential modeling** and modern deep learning architectures — **RNNs, LSTMs, Transformers** — and the fundamentals of **Large Language Models (LLMs)**
-- 🏅 Recognized as part of a top-1% national merit cohort selected by Amazon India
-
-<div align="center">
-
-| Achievement | Issuer | Detail |
-|---|---|---|
-| 🥇 Amazon ML Summer School 2026 | Amazon India | ~1% acceptance rate (3,000 / 300,000+ applicants) |
-| ☁️ AWS Certified Developer – Associate | AWS Training & Certification | Exam preparation certified |
-| 🧠 Deep Learning with TensorFlow & PyTorch | Simplilearn | Certified |
-| ☁️ AWS SimuLearn: Cloud Computing Essentials | AWS Training & Certification | Mar 2026 |
-| 🤖 Google AI Essentials | Google | ML concepts, AI ethics, practical applications (2024) |
-| 🎓 Full Tuition Fee Waiver | PDEU | Awarded for outstanding academic performance (2023–2027) |
-| 🎤 IEEE AIMV — 2nd Int'l Conference | IEEE | Session Coordination Lead (2024) |
-| 🤝 Akshaya Patra Foundation CSSI | Akshaya Patra Foundation | Recognized by GM-HR, Gujarat Cluster (2024) |
-
-<br/>
-
-<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" width="720"/>
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:E0566B,50:7FB8E6,100:E0566B&height=2&section=header"/>
-
-<div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F1724,100:1A2540&height=46&section=header&text=%F0%9F%93%8A%20COMMIT%20ACTIVITY&fontSize=20&fontColor=7FB8E6&fontAlignY=55"/>
-
-<img src="assets/commit-year.svg" width="100%" alt="Commit activity for the last 12 months"/>
-
-<table>
-<tr>
-<td width="50%" align="center"><img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Prince-Koladiya09&theme=tokyonight&utcOffset=5.5" width="100%" alt="Commits by hour of day"/></td>
-<td width="50%" align="center"><img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Prince-Koladiya09&theme=tokyonight" width="100%" alt="Top languages by commit"/></td>
-</tr>
-</table>
-</div>
-
-<br/>
-
-<div align="center">
-<img src="assets/footer.svg" width="100%" alt="Open to collabs and internships"/>
-</div>
