@@ -33,6 +33,8 @@ if(scope){
  for(const field of fields[scope])base[field]=c[field]
  c=base
 }
+const darkOnly=c.colorScheme==='dark'
+assert(['auto','dark'].includes(c.colorScheme??'auto'))
 const u=c.username
 assert(typeof u==='string'&&/^[a-z0-9][a-z0-9-]{0,38}$/i.test(u))
 c.name||=u
@@ -89,7 +91,8 @@ function validate(){
  for(const r of c.projects)assert(md.includes(gh+'/'+r[0]+'/blob/'+revision+'/' +r[5]))
  for(const link of [gh,c.email&&'mailto:'+c.email,c.linkedin,c.portfolio].filter(Boolean))assert(md.includes(link))
  for(const ref of md.matchAll(/<picture>([\s\S]+?)<\/picture>/g)){
-  for(const required of ['-light.svg','-dark.svg','-light-still.svg','-dark-still.svg','<img ','prefers-reduced-motion'])assert(ref[1].includes(required),'Missing fallback '+required)
+  if(darkOnly)assert(!ref[1].includes('-light.svg')&&!ref[1].includes('-light-still.svg'))
+  for(const required of [...(darkOnly?[]:['-light.svg','-light-still.svg']),'-dark.svg','-dark-still.svg','<img ','prefers-reduced-motion'])assert(ref[1].includes(required),'Missing fallback '+required)
  }
  const assets=fs.readdirSync(file('assets/trace'))
  assert(assets.every(a=>a==='activity.json'||/^[\w.-]+\.svg$/.test(a)))
@@ -122,8 +125,9 @@ if(mode==='preview'){
   const name=(dark?'dark':'light')+(still?'-still':'')
   const body=md.replace(/<picture>[\s\S]*?<\/picture>/g,p=>{
    const img=p.match(/<img [^>]*>/)[0]
-   let x=img.replace('-light.svg','-'+name+'.svg')
-   if(p.includes('max-width'))x='<picture><source media="(max-width: 680px)" srcset="'+x.match(/src="([^"]+)"/)[1].replace('-'+name+'.svg','-mobile-'+name+'.svg')+'">'+x+'</picture>'
+   const asset=darkOnly?'dark'+(still?'-still':''):name
+   let x=img.replace(/-(light|dark)\.svg$/,'-'+asset+'.svg')
+   if(p.includes('max-width'))x='<picture><source media="(max-width: 680px)" srcset="'+x.match(/src="([^"]+)"/)[1].replace('-'+asset+'.svg','-mobile-'+asset+'.svg')+'">'+x+'</picture>'
    return x
   }).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,(_,v)=>'<h2 id="'+v.toLowerCase()+'">'+v+'</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replaceAll('  \n','<br>').replaceAll('\n\n','<p>')
   write(path.join(target,name+'.html'),'<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src &#39;self&#39; file:; style-src &#39;unsafe-inline&#39;"><meta name="viewport" content="width=device-width"><title>'+name+'</title><style>body{max-width:1012px;margin:auto;padding:16px;background:'+(dark?'#0d1117;color:#e6edf3':'white;color:#1f2328')+';font:16px/1.55 system-ui}a{color:'+(dark?'#58cfff':'#0969da')+'}h2{margin-top:42px;border-bottom:1px solid #8886}h3{margin-top:32px}img{display:block}p{margin:14px 0}</style>'+body)
@@ -147,10 +151,10 @@ const md=x=>esc(x).replace(/[\[\]*_`#|!\\\r\n]/g,x=>'&#'+x.charCodeAt(0)+';')
 const join=arr=>arr.filter(Boolean).join('\n\n'), link=(label,url)=>'['+md(label)+']('+url+')'
 let active=''
 function picture(id,alt){
- if(id==='typing')return '<picture>\n'+['dark','light'].map(t=>'<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: '+t+')" srcset="assets/trace/typing-'+t+'-still.svg">').join('\n')+'\n<source media="(prefers-color-scheme: dark)" srcset="assets/trace/typing-dark.svg">\n<img width="100%" src="assets/trace/typing-light.svg" alt="'+esc(alt)+'">\n</picture>'
- const compact=id!=='snake'
+ if(id==='typing'&&!darkOnly)return '<picture>\n'+['dark','light'].map(t=>'<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: '+t+')" srcset="assets/trace/typing-'+t+'-still.svg">').join('\n')+'\n<source media="(prefers-color-scheme: dark)" srcset="assets/trace/typing-dark.svg">\n<img width="100%" src="assets/trace/typing-light.svg" alt="'+esc(alt)+'">\n</picture>'
+ const compact=!['snake','typing'].includes(id)
  const src=(tone,mobile=false,still=false)=>'assets/trace/'+id+(mobile?'-mobile':'')+'-'+tone+(still?'-still':'')+'.svg'
- if((refresh?active==='activity':!section||section===active)){
+ if(id!=='typing'&&(refresh?active==='activity':!section||section===active)){
   for(const tone of ['light','dark'])for(const small of compact?[false,true]:[false])for(const still of [false,true]){
    write(file(src(tone,small,still)),art(c,id,tone==='dark',still,small,s))
   }
@@ -158,11 +162,11 @@ function picture(id,alt){
  const source=(media,p)=>'<source media="'+media+'" srcset="'+p+'">'
  const dark='(prefers-color-scheme: dark)',mobile='(max-width: 680px)',quiet='(prefers-reduced-motion: reduce)'
  let tags=[]
- for(const small of compact?[true,false]:[false])for(const still of [true,false])for(const tone of ['dark','light']){
-  const media=[small&&mobile,still&&quiet,tone==='dark'&&dark].filter(Boolean).join(' and ')
+ for(const small of compact?[true,false]:[false])for(const still of [true,false])for(const tone of (darkOnly?['dark']:['dark','light'])){
+  const media=[small&&mobile,still&&quiet,!darkOnly&&tone==='dark'&&dark].filter(Boolean).join(' and ')
   if(media)tags.push(source(media,src(tone,small,still)))
  }
- return '<picture>\n'+tags.join('\n')+'\n<img width="100%" src="'+src('light')+'" alt="'+esc(alt)+'">\n</picture>'
+ return '<picture>\n'+tags.join('\n')+'\n<img width="100%" src="'+src(darkOnly?'dark':'light')+'" alt="'+esc(alt)+'">\n</picture>'
 }
 const mail=c.email?'mailto:'+c.email:gh
 const sections={

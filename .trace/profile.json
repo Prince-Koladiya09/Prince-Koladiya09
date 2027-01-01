@@ -236,5 +236,6 @@
       "copy": "InkSpace routes failed indexing attempts back through a retry queue. A persistent failure goes to a dead-letter queue for investigation, so search can lag behind published content.",
       "source": "inkspace"
     }
-  ]
+  ],
+  "colorScheme": "dark"
 }
