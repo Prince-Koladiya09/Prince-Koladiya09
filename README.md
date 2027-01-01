@@ -3,20 +3,16 @@
 <source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/trace/hero-mobile-dark-still.svg">
 <source media="(max-width: 680px)" srcset="assets/trace/hero-mobile-dark.svg">
 <source media="(prefers-reduced-motion: reduce)" srcset="assets/trace/hero-dark-still.svg">
-<img width="100%" src="assets/trace/hero-dark.svg" alt="Prince Koladiya · Full-Stack Software Engineer · Client through API gateway to service, database and background worker">
+<img width="100%" src="assets/trace/hero-dark.svg" alt="Prince Koladiya · Full-Stack Software Engineer · Distributed Systems | Backend Engineering | Applied AI">
 </picture>
 
-[Projects](#projects)  ·  [Freelance](#freelance)  ·  [System design](#design)  ·  [Contact](#contact)
+I build full-stack applications for ticketing, wholesale commerce and customer support. My backend work focuses on keeping data consistent, recovering from failed jobs and making AI-generated answers easy to verify.
 
-I build full-stack applications where the hard part happens after you click — reserving a seat, processing a job or checking an AI answer.
-
-**Prince Koladiya** · Full-Stack Software Engineer · Distributed Systems &#124; Backend Engineering &#124; Applied AI
+[Featured projects](#projects)  ·  [Client work](#freelance)  ·  [System design](#design)  ·  [Contact](#contact)
 <!-- trace:request:end -->
 
 <!-- trace:route:start -->
-## Route
-
-Tools I use across different projects.
+## Technology stack
 
 <picture>
 <source media="(max-width: 680px) and (prefers-reduced-motion: reduce)" srcset="assets/trace/route-mobile-dark-still.svg">
@@ -35,8 +31,6 @@ Tools I use across different projects.
 
 <!-- trace:projects:start -->
 ## Projects
-
-From user action to system behavior.
 
 ### [TicketHub](https://github.com/Prince-Koladiya09/Ticket_Hub)
 

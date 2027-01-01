@@ -3,7 +3,7 @@
   "name": "Prince Koladiya",
   "role": "Full-Stack Software Engineer",
   "focus": "Distributed Systems | Backend Engineering | Applied AI",
-  "promise": "I build full-stack applications where the hard part happens after you click — reserving a seat, processing a job or checking an AI answer.",
+  "promise": "I build full-stack applications for ticketing, wholesale commerce and customer support. My backend work focuses on keeping data consistent, recovering from failed jobs and making AI-generated answers easy to verify.",
   "theme": "Request Trace 2.0",
   "motion": "full",
   "snake": true,
@@ -141,7 +141,7 @@
   "revision": "main",
   "version": "2.0",
   "intensity": "normal",
-  "intro": "I build APIs, workers and dashboards that show what happens after a click.",
+  "intro": "I design APIs and background services for applications that handle concurrent requests.",
   "cards": {
     "Ticket_Hub": [
       "seat",

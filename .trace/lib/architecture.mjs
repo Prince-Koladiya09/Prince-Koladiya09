@@ -2,13 +2,13 @@ import {group,times,wrap} from './svg.mjs'
 export function hero(c,k,m){
  const {svg,box,wire,node,heading,t,label,a,v,fg,mut,ok,gold,panel,line,soft,path,dot,pulse}=k
  const W=m?550:1160,H=m?742:438
- let body=heading('01','REQUEST TRACE   /   2.0')
+ let body=heading('01','ENGINEERING PROFILE')
  body+=t(30,126,c.name,66,fg,491,'start',700)+t(33,174,c.role,33,a,486)
  body+=t(33,218,c.mobileFocus||c.focus||'',23,mut,482)
  const lines=wrap(c.intro||c.promise,23,477)
  body+=lines.slice(0,3).map((l,i)=>t(33,277+i*31,l,23,fg,482,'start',400)).join('')
  if(!m)body+=label(34,395,'CLIENT',mut)+path('M115 389H457',line)+times(4,i=>pulse(dot(149+91*i,389,5,[a,v,gold,ok][i]),i*.6))+label(476,395,'ACK',ok)
- let scene=box(0,0,526,382,panel,20)+label(22,34,'ARCHITECTURE   /   EXAMPLE',mut)
+ let scene=box(0,0,526,382,panel,20)+label(22,34,'REQUEST LIFECYCLE',mut)
  scene+=times(11,i=>times(8,j=>dot(27+i*47,62+j*41,1.4,line)))
  scene+=wire('M62 117H203',a,0,1)+wire('M203 117H346',v,1,1)+wire('M346 117H466',ok,2,1)
  scene+=wire('M376 117H406V210H330V248',gold,2,1.5)+wire('M330 248H466',gold,3.5,1)
@@ -21,7 +21,7 @@ export function hero(c,k,m){
 export function universe(c,k,m){
  const {svg,box,wire,heading,label,t,a,v,ok,mut,gold,icon,fg,soft,pulse,dot}=k
  const rows=Object.entries(c.groups),W=m?550:1100,H=86+Math.ceil(rows.length/(m?1:2))*148
- let body=heading('02','TECHNOLOGY MAP')
+ let body=heading('02','TOOLS BY SYSTEM LAYER')
  const order=rows
  const xs=m?[70]:[77,623]
  for(let i=0;i<order.length;i++){

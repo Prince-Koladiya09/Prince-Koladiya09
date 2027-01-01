@@ -4,7 +4,7 @@ import {card} from './lib/cards.mjs'
 import {dashboard,snake} from './lib/statistics.mjs'
 export {esc} from './lib/svg.mjs'
 export function art(c,id,dark,still,mobile,s){
- const k=kit(c,dark,still)
+ const k=kit(c,dark,still,id)
  switch(id){
   case 'hero':return hero(c,k,mobile)
   case 'route':return universe(c,k,mobile)

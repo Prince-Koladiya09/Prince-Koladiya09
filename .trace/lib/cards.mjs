@@ -8,7 +8,7 @@ export function card(c,r,k,m){
  body+=lines.map((s,i)=>t(31,151+i*31,s,24,fg,450,'start',400)).join('')
  const top=Math.max(244,170+lines.length*31)
  body+=t(31,top,stack,20,mut,453)
- let art=box(0,0,516,266)
+ let art=box(0,0,516,266)+k.texture(516,266)
  const tag=(x,y,n,col=a)=>box(x-66,y-22,132,44,soft,11,col)+mid(x,y+7,n,19,fg,119)
  if(kind==='seat'){
   art+=wire('M84 67H140L214 121',a)+wire('M84 194H140L214 121',gold,.5)+wire('M214 121H360',ok,1.6)
@@ -22,7 +22,7 @@ export function card(c,r,k,m){
   art+=node(66,116,'api','Producer',a)+times(4,i=>pulse(box(147+27*i,96,20,40,i%2?v:a,5),i*.4))+mid(201,173,'Redis',21)+tag(423,54,'Worker 1')+tag(423,175,'Worker 2',v)+label(245,219,'Retry',gold)
  }else if(kind==='review'){
   art+=wire('M62 144V62H219',v)+wire('M248 62H300V180H219',ok,1.8)
-  art+=wire('M248 180H317V62H343',a,3)+wire('M410 84V152',ok,4.6)+node(62,144,'doc','Ticket')+node(219,62,'search','Sources',v)+node(219,180,'spark','Draft',v,1)+tag(410,62,'Review',a)+node(410,180,'tick','Decision',ok,3)
+  art+=wire('M248 180H317V62H343',a,3.4,1.2)+wire('M410 84V152',ok,4.6)+node(62,144,'doc','Ticket')+node(219,62,'search','Sources',v)+node(219,180,'spark','Draft',v,1)+tag(410,62,'Review',a)+node(410,180,'tick','Decision',ok,3)
  }else if(kind==='forecast'){
   art+=label(25,41,'OBSERVED',a)+label(275,41,'FORECAST',v)
   art+=times(7,i=>{const h=[47,77,56,98,75,82,116][i];return pulse(box(27+i*31,196-h,20,h,a,4),i*.2)})
@@ -32,7 +32,7 @@ export function card(c,r,k,m){
   art+=wire('M79 132L247 56 432 132',v)+wire('M79 132L247 207 432 132',a,1.8)+wire('M247 56V207',gold,3)
   art+=tag(84,132,'Symbol')+tag(247,56,'Caller A',v)+tag(247,207,'Caller B',v)+node(432,132,'graph','Impact',ok,3)
  }else if(kind==='events'){
-  art+=wire('M80 82H246',gold)+wire('M80 82V184',v,.5)+wire('M246 82H427V173',ok,2)
+  art+=wire('M80 82H246',gold,0,1.8)+wire('M80 82V184',v,.5)+wire('M246 82H427V173',ok,2)
   art+=tag(80,82,'Post')+node(80,184,'db','MongoDB',v)+node(246,82,'queue','RabbitMQ',gold,1)+node(427,173,'search','Search',ok,3)+tag(427,70,'Index',ok)
  }else{
   const dx=396/(flow.length-1)

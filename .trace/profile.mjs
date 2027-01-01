@@ -126,7 +126,7 @@ if(mode==='preview'){
   const body=md.replace(/<picture>[\s\S]*?<\/picture>/g,p=>{
    const img=p.match(/<img [^>]*>/)[0]
    const asset=darkOnly?'dark'+(still?'-still':''):name
-   let x=img.replace(/-(light|dark)\.svg$/,'-'+asset+'.svg')
+   let x=img.replace(/-(light|dark)\.svg(?=")/,'-'+asset+'.svg')
    if(p.includes('max-width'))x='<picture><source media="(max-width: 680px)" srcset="'+x.match(/src="([^"]+)"/)[1].replace('-'+asset+'.svg','-mobile-'+asset+'.svg')+'">'+x+'</picture>'
    return x
   }).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,(_,v)=>'<h2 id="'+v.toLowerCase()+'">'+v+'</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replaceAll('  \n','<br>').replaceAll('\n\n','<p>')
@@ -170,9 +170,14 @@ function picture(id,alt){
 }
 const mail=c.email?'mailto:'+c.email:gh
 const sections={
- request:()=>join([picture('hero',c.name+' · '+c.role+' · '+('Client through API gateway to service, database and background worker')),'[Projects](#projects)  ·  [Freelance](#freelance)  ·  [System design](#design)  ·  [Contact](#contact)',md(c.promise),c.theme==='Terminal'&&c.motion==='full'&&c.typing!==false?picture('typing',c.role):'**'+md(c.name)+'** · '+md(c.role)+(c.focus?' · '+md(c.focus):'')]),
- route:()=>join(['## Route','Tools I use across different projects.',Object.keys(c.groups).length&&picture('route','API connections across separate project stacks'),Object.entries(c.groups).map(([k,v])=>'**'+md(k)+'** '+md(v)).join('  \n')]),
- projects:()=>join(['## Projects',c.projects.length?'From user action to system behavior.':'',...c.projects.map(([n,title,q,copy,stack,src,flow])=>join(['### '+link(title,gh+'/'+n),'**'+md(q)+'** '+md(copy),picture(n,flow.join(' → ')),md(stack)+'  ·  '+link('Inspect source',gh+'/'+n+'/blob/'+revision+'/' +src)])),c.more?.length&&'**More work**  \n'+c.more.map(n=>link(n,gh+'/'+n)).join(' · ')]),
+ request:()=>join([
+  picture('hero',c.name+' \u00b7 '+c.role+' \u00b7 '+(c.focus||'Request lifecycle')),
+  md(c.promise),
+  c.theme==='Terminal'&&c.motion==='full'&&c.typing!==false&&picture('typing',c.role),
+  '[Featured projects](#projects)  \u00b7  [Client work](#freelance)  \u00b7  [System design](#design)  \u00b7  [Contact](#contact)'
+ ]),
+ route:()=>join(['## Technology stack',Object.keys(c.groups).length&&picture('route','API connections across separate project stacks'),Object.entries(c.groups).map(([k,v])=>'**'+md(k)+'** '+md(v)).join('  \n')]),
+ projects:()=>join(['## Projects',...c.projects.map(([n,title,q,copy,stack,src,flow])=>join(['### '+link(title,gh+'/'+n),'**'+md(q)+'** '+md(copy),picture(n,flow.join(' → ')),md(stack)+'  ·  '+link('Inspect source',gh+'/'+n+'/blob/'+revision+'/' +src)])),c.more?.length&&'**More work**  \n'+c.more.map(n=>link(n,gh+'/'+n)).join(' · ')]),
  freelance:()=>{const f=c.freelance;return join(['## Freelance',f&&join(['### '+md(f.title),'**'+md(f.headline)+'**',picture('delivery',f.flow.join(' → ')+(f.services?' · '+f.services.join(', '):'')),md(f.role)+' '+md(f.summary),md(f.stack)]),link(f?.cta||'Discuss a project',mail)])},
  design:()=>join(['## Design','**05 / System design**',...(c.patterns||[]).map((p,i)=>{
   const r=c.projects.find(r=>r[0]===p.source)
