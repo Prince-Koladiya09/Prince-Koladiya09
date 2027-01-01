@@ -1,3 +1,4 @@
+import {typeset} from './lib/typography.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -33,6 +34,7 @@ if(scope){
  for(const field of fields[scope])base[field]=c[field]
  c=base
 }
+const styled=c.textTheme==='midnight'
 const darkOnly=c.colorScheme==='dark'
 assert(['auto','dark'].includes(c.colorScheme??'auto'))
 const u=c.username
@@ -87,12 +89,20 @@ function validate(){
  assert(!/TO[D]O|FIX[M]E|<!-- VERIFY|github[_]pat_|ghp_[\w]{20}|PRIVATE KEY|local[h]ost|\.zip\b|<script/i.test(md))
  for(const [,a] of md.matchAll(/\]\(#([\w-]+)\)/g))assert(md.toLowerCase().includes('## '+a+'\n'))
  for(const [,src] of md.matchAll(/(?:src|srcset)="([^"]+)"/g))assert(/^assets\/trace\/[\w.-]+\.svg$/.test(src)&&has(file(src)))
- for(const img of md.match(/<img [^>]+>/g)||[])assert(/alt="[^"]+"/.test(img)&&img.includes('width="100%"'))
+ for(const img of md.match(/<img [^>]+>/g)||[])assert(/alt="[^"]+"/.test(img)&&(img.includes('width="100%"')||styled&&img.includes('height="38"')))
  for(const r of c.projects)assert(md.includes(gh+'/'+r[0]+'/blob/'+revision+'/' +r[5]))
  for(const link of [gh,c.email&&'mailto:'+c.email,c.linkedin,c.portfolio].filter(Boolean))assert(md.includes(link))
  for(const ref of md.matchAll(/<picture>([\s\S]+?)<\/picture>/g)){
+  if(styled&&ref[1].includes('src="assets/trace/text-')){
+   assert(ref[1].includes('-mobile.svg"')&&ref[1].includes('<img '))
+   continue
+  }
   if(darkOnly)assert(!ref[1].includes('-light.svg')&&!ref[1].includes('-light-still.svg'))
   for(const required of [...(darkOnly?[]:['-light.svg','-light-still.svg']),'-dark.svg','-dark-still.svg','<img ','prefers-reduced-motion'])assert(ref[1].includes(required),'Missing fallback '+required)
+ }
+ if(styled){
+  for(const [,a] of md.matchAll(/href="#([\w-]+)"/g))assert(md.includes('name="'+a+'"'))
+  assert(has(file('.trace/overview.md')))
  }
  const assets=fs.readdirSync(file('assets/trace'))
  assert(assets.every(a=>a==='activity.json'||/^[\w.-]+\.svg$/.test(a)))
@@ -119,18 +129,19 @@ if(mode==='preview'){
  validate()
  const target=path.resolve(opt('gallery')||dir+'-preview')
  const prefix=path.relative(target,dir).replaceAll('\\','/')+'/assets/trace/'
- let md=read(readme).replace(/<!--.*?-->/g,'').replaceAll('assets/trace/',prefix)
+ let md=read(readme).replace(/<!--.*?-->/g,'').replaceAll('assets/trace/',prefix).replaceAll('href=".trace/overview.md"','href="'+prefix+'../../.trace/overview.md"').replace(/<a name="([\w-]+)">/g,'<a id="$1">')
  const items=[]
  for(const dark of [true,false])for(const still of [false,true]){
   const name=(dark?'dark':'light')+(still?'-still':'')
   const body=md.replace(/<picture>[\s\S]*?<\/picture>/g,p=>{
+   if(p.includes('/text-'))return p
    const img=p.match(/<img [^>]*>/)[0]
    const asset=darkOnly?'dark'+(still?'-still':''):name
    let x=img.replace(/-(light|dark)\.svg(?=")/,'-'+asset+'.svg')
    if(p.includes('max-width'))x='<picture><source media="(max-width: 680px)" srcset="'+x.match(/src="([^"]+)"/)[1].replace('-'+asset+'.svg','-mobile-'+asset+'.svg')+'">'+x+'</picture>'
    return x
   }).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,(_,v)=>'<h2 id="'+v.toLowerCase()+'">'+v+'</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replaceAll('  \n','<br>').replaceAll('\n\n','<p>')
-  write(path.join(target,name+'.html'),'<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src &#39;self&#39; file:; style-src &#39;unsafe-inline&#39;"><meta name="viewport" content="width=device-width"><title>'+name+'</title><style>body{max-width:1012px;margin:auto;padding:16px;background:'+(dark?'#0d1117;color:#e6edf3':'white;color:#1f2328')+';font:16px/1.55 system-ui}a{color:'+(dark?'#58cfff':'#0969da')+'}h2{margin-top:42px;border-bottom:1px solid #8886}h3{margin-top:32px}img{display:block}p{margin:14px 0}</style>'+body)
+  write(path.join(target,name+'.html'),'<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src &#39;self&#39; file:; style-src &#39;unsafe-inline&#39;"><meta name="viewport" content="width=device-width"><title>'+name+'</title><style>body{max-width:1012px;margin:auto;padding:16px;background:'+(dark?'#0d1117;color:#e6edf3':'white;color:#1f2328')+';font:16px/1.55 system-ui}a{color:'+(dark?'#58cfff':'#0969da')+'}h2{margin-top:42px;border-bottom:1px solid #8886}h3{margin-top:32px}img{display:block;max-width:100%}img[height="38"]{display:inline-block;vertical-align:middle;margin:3px 0}p{margin:14px 0}</style>'+body)
   items.push('<a href="'+name+'.html">'+name+'</a>')
  }
  write(path.join(target,'index.html'),'<meta charset="utf-8"><style>body{background:#090f1c;color:#f1f5f9;padding:4%;font:17px system-ui}a{color:#38bdf8;padding:8px}</style><h1>Request Trace 2.0</h1>'+items.join(' · '));process.exit()
@@ -149,8 +160,9 @@ if(!section||section==='activity'){
 }
 const md=x=>esc(x).replace(/[\[\]*_`#|!\\\r\n]/g,x=>'&#'+x.charCodeAt(0)+';')
 const join=arr=>arr.filter(Boolean).join('\n\n'), link=(label,url)=>'['+md(label)+']('+url+')'
-let active=''
+let active='',plainCopy=false
 function picture(id,alt){
+ if(plainCopy)return ''
  if(id==='typing'&&!darkOnly)return '<picture>\n'+['dark','light'].map(t=>'<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: '+t+')" srcset="assets/trace/typing-'+t+'-still.svg">').join('\n')+'\n<source media="(prefers-color-scheme: dark)" srcset="assets/trace/typing-dark.svg">\n<img width="100%" src="assets/trace/typing-light.svg" alt="'+esc(alt)+'">\n</picture>'
  const compact=!['snake','typing'].includes(id)
  const src=(tone,mobile=false,still=false)=>'assets/trace/'+id+(mobile?'-mobile':'')+'-'+tone+(still?'-still':'')+'.svg'
@@ -191,7 +203,9 @@ let result=owned?current:''
 for(const k of keys){
  active=k
  if(section&&k!==section||refresh&&k!=='activity')continue
- const block=marker(k)+'\n'+sections[k]()+'\n'+marker(k,true)
+ const raw=sections[k]()
+ const formatted=styled&&!refresh?typeset(k,raw,(name,svg)=>write(file(name),svg)):raw
+ const block=marker(k)+'\n'+formatted+'\n'+marker(k,true)
  if(!owned)result+=block+'\n\n'
  else if(!refresh)result=result.slice(0,result.indexOf(marker(k)))+block+result.slice(result.indexOf(marker(k,true))+marker(k,true).length)
 }
@@ -233,11 +247,16 @@ if(wantsGraph&&c.graph==='activity')await provider('activity','chart',tone=>'htt
 if(wantsGraph&&c.graph==='metrics')await provider('metrics','chart',null)
 
 if(!refresh){
+ if(styled){
+  plainCopy=true
+  const copy=join(['# '+md(c.name),md(c.role),c.focus&&md(c.focus),...keys.map(k=>sections[k]())])
+  write(file('.trace/overview.md'),copy+'\n')
+ }
  write(readme,result)
  const {references,...publicConfig}=c
  write(config,JSON.stringify(publicConfig,null,2)+'\n')
  if(!section){
-  for(const f of ['profile.mjs','stats.mjs','art.mjs','verify.py','lib/svg.mjs','lib/architecture.mjs','lib/cards.mjs','lib/statistics.mjs'])write(file('.trace/'+f),read(path.join(home,f)))
+  for(const f of ['profile.mjs','stats.mjs','art.mjs','verify.py','lib/svg.mjs','lib/architecture.mjs','lib/cards.mjs','lib/statistics.mjs','lib/typography.mjs'])write(file('.trace/'+f),read(path.join(home,f)))
   const wf=path.join(root,'templates/profile-refresh.yml')
   if(has(wf))write(file('.github/workflows/profile-refresh.yml'),read(wf))
  }

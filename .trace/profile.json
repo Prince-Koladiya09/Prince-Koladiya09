@@ -237,5 +237,6 @@
       "source": "inkspace"
     }
   ],
-  "colorScheme": "dark"
+  "colorScheme": "dark",
+  "textTheme": "midnight"
 }
