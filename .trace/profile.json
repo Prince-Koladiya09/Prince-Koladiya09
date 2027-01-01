@@ -1,0 +1,240 @@
+{
+  "username": "Prince-Koladiya09",
+  "name": "Prince Koladiya",
+  "role": "Full-Stack Software Engineer",
+  "focus": "Distributed Systems | Backend Engineering | Applied AI",
+  "promise": "I build full-stack applications where the hard part happens after you click — reserving a seat, processing a job or checking an AI answer.",
+  "theme": "Request Trace 2.0",
+  "motion": "full",
+  "snake": true,
+  "email": "pkoladiya6@gmail.com",
+  "linkedin": "https://linkedin.com/in/prince-koladiya-47782727a",
+  "groups": {
+    "Frontend": "React · Next.js · TypeScript · JavaScript",
+    "Backend": "Node.js · Fastify · Express · Python",
+    "Data": "PostgreSQL · MongoDB · Redis · Elasticsearch",
+    "Distributed systems": "RabbitMQ · WebSockets · Workers · Queues",
+    "Infrastructure": "Docker · AWS S3 · GitHub Actions",
+    "Applied AI": "scikit-learn · statsmodels · pandas · NumPy"
+  },
+  "projects": [
+    [
+      "Ticket_Hub",
+      "TicketHub",
+      "Can two people hold the same seat?",
+      "A Redis Lua script checks every seat before locking any. One conflict rejects the whole group. The live map updates over sockets, and abandoned holds expire after five minutes by default.",
+      "React · Node.js · Redis · Socket.IO",
+      "server/src/modules/booking/seatLock.service.js",
+      [
+        "A + B",
+        "Lua lock",
+        "A holds",
+        "B blocked"
+      ]
+    ],
+    [
+      "Distributed_job_queue",
+      "Distributed Job Queue",
+      "Where did my job go?",
+      "Fastify accepts work and workers claim jobs from Redis. React receives status updates over WebSocket. Capped exponential backoff spaces out retries. Exhausted jobs enter the dead-letter queue.",
+      "Fastify · Redis · PostgreSQL · React",
+      "packages/worker/src/process.js",
+      [
+        "Fastify",
+        "Redis",
+        "Worker",
+        "Live UI"
+      ]
+    ],
+    [
+      "ResolveAI",
+      "ResolveAI",
+      "Which source backs this reply?",
+      "A support agent compares the draft with a source revision before recording a decision. Human review adds a step and leaves an audit trail. This local demo never sends the message.",
+      "Python · FastAPI · React",
+      "apps/api/reviews.py",
+      [
+        "Ticket",
+        "Revision",
+        "Review",
+        "Record"
+      ]
+    ],
+    [
+      "RetailIQ",
+      "RetailIQ",
+      "Which data produced this forecast?",
+      "Analysts can trace a run to a dataset version. Background jobs separate computation from the dashboard. Model approval adds a checkpoint before use. Historical sales are observations, while forecasts are estimates.",
+      "Python · FastAPI · React",
+      "retailiq/routes.py",
+      [
+        "Snapshot",
+        "Job",
+        "Approval",
+        "Forecast"
+      ]
+    ],
+    [
+      "RepoMind",
+      "RepoMind",
+      "What breaks if I change this function?",
+      "This developer tool indexes JavaScript and TypeScript locally. Follow dependencies back to source before changing a symbol. The index gives reviewers a starting point, but runtime behavior still needs tests.",
+      "Node.js · TypeScript",
+      "packages/core/changes.ts",
+      [
+        "Source",
+        "Index",
+        "Callers",
+        "Evidence"
+      ]
+    ],
+    [
+      "inkspace",
+      "InkSpace",
+      "When will a new post appear in search?",
+      "The CMS publishes an event through RabbitMQ. A search consumer indexes the post in Elasticsearch. Publishing can finish before indexing, so a new post may briefly be missing from results.",
+      "Node.js · RabbitMQ · Elasticsearch",
+      "search-service/src/config/rabbitmq.js",
+      [
+        "Post",
+        "RabbitMQ",
+        "Index",
+        "Search"
+      ]
+    ]
+  ],
+  "freelance": {
+    "title": "YouthQit · B2B wholesale platform",
+    "headline": "From bulk ordering on mobile to fulfillment on the web.",
+    "role": "I worked on the backend as a freelance developer.",
+    "summary": "Buyers browse a catalog and place bulk orders on mobile. Staff use the web dashboard to manage products, orders, invoices and staff access.",
+    "stack": "React Native · React / Vite / MUI · Node.js · Express · MongoDB · AWS S3 · Firebase · Razorpay",
+    "cta": "Need a custom ordering system, business dashboard or backend automation? Let's build it.",
+    "flow": [
+      "Browse",
+      "Cart",
+      "Order",
+      "Processing",
+      "Invoice"
+    ],
+    "mobile": "React Native",
+    "admin": "React Admin",
+    "backend": "Node.js + Express",
+    "services": [
+      "MongoDB",
+      "AWS S3",
+      "Firebase",
+      "Razorpay"
+    ]
+  },
+  "more": [
+    "hiver_support_agent",
+    "PairsEdge",
+    "demand_forecast",
+    "resume_sceener",
+    "mf-analytics",
+    "B2B-RFP-Agent",
+    "snip_url"
+  ],
+  "background": "Based in India · Amazon ML Summer School 2026 · Open to internships and collaborations.",
+  "mobileFocus": "Backend · Distributed Systems · Applied AI",
+  "revision": "main",
+  "version": "2.0",
+  "intensity": "normal",
+  "intro": "I build APIs, workers and dashboards that show what happens after a click.",
+  "cards": {
+    "Ticket_Hub": [
+      "seat",
+      "RESERVATIONS",
+      "Check every seat in one operation. Send changes to the live map and process tickets in a worker."
+    ],
+    "Distributed_job_queue": [
+      "jobs",
+      "BACKGROUND PROCESSING",
+      "Workers claim jobs from Redis. PostgreSQL keeps the history behind the live dashboard."
+    ],
+    "ResolveAI": [
+      "review",
+      "ASSISTED SUPPORT",
+      "Retrieve the source, compare its revision and record a human decision before closing the review."
+    ],
+    "RetailIQ": [
+      "forecast",
+      "RETAIL ANALYTICS",
+      "Version the inputs. Run the analysis in the background and evaluate a model before approval."
+    ],
+    "RepoMind": [
+      "graph",
+      "DEVELOPER TOOLING",
+      "Start with a symbol and trace its callers back to the exact source that needs review."
+    ],
+    "inkspace": [
+      "events",
+      "PUBLISHING",
+      "Keep post data in MongoDB and media in MinIO. Send publication events to a separate search service."
+    ]
+  },
+  "patterns": [
+    {
+      "title": "Who owns a seat when checkout times out?",
+      "label": "LOCK OWNERSHIP",
+      "actors": [
+        "Checkout",
+        "Redis",
+        "Next buyer"
+      ],
+      "events": [
+        [
+          0,
+          1,
+          "Hold seat"
+        ],
+        [
+          2,
+          1,
+          "Conflict"
+        ],
+        [
+          1,
+          0,
+          "Hold expires"
+        ],
+        [
+          2,
+          1,
+          "New hold"
+        ]
+      ],
+      "copy": "A lease frees abandoned seats. A delayed checkout must prove it still owns the lock before releasing it, or it could remove the next buyer’s hold.",
+      "source": "Ticket_Hub"
+    },
+    {
+      "title": "What if the search index is offline?",
+      "label": "FAILURE RECOVERY",
+      "actors": [
+        "Consumer",
+        "Retry queue",
+        "Dead letters"
+      ],
+      "events": [
+        [
+          0,
+          1,
+          "Index failed"
+        ],
+        [
+          1,
+          0,
+          "Redelivery"
+        ],
+        [
+          0,
+          2,
+          "Retries exhausted"
+        ]
+      ],
+      "copy": "InkSpace routes failed indexing attempts back through a retry queue. A persistent failure goes to a dead-letter queue for investigation, so search can lag behind published content.",
+      "source": "inkspace"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+name: Profile refresh
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: profile-v2-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      snapshot: ${{ steps.data.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - run: node .trace/profile.mjs validate --offline
+      - id: data
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node .trace/profile.mjs refresh --require-data || {
+            rc=$?
+            if [ "$rc" = 2 ]; then echo "Retaining last verified snapshot"; exit 0; fi
+            exit "$rc"
+          }
+          node .trace/profile.mjs validate --offline
+          if test -f assets/trace/activity.json; then
+            echo "snapshot=$(base64 -w0 assets/trace/activity.json)" >> "$GITHUB_OUTPUT"
+          fi
+          echo "snake=$(node -p "require('./.trace/profile.json').snake === true && require('./.trace/profile.json').motion === 'full' && require('./.trace/profile.json').theme !== 'Quiet Studio'")" >> "$GITHUB_OUTPUT"
+      - if: steps.data.outputs.snake == 'true'
+        continue-on-error: true
+        uses: Platane/snk@a041d6c27ba561a39f5be9c26a784812765e434b
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            calendar/snake-light.svg?color_snake=%23006E83
+            calendar/snake-dark.svg?palette=github-dark&color_snake=%2322D3EE
+      - if: steps.data.outputs.snapshot != ''
+        run: |
+          mkdir -p calendar
+          cp assets/trace/chart-{light,dark}.svg calendar/
+      - if: steps.data.outputs.snapshot != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: calendar
+          path: calendar/*.svg
+          retention-days: 1
+  write:
+    needs: render
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        continue-on-error: true
+        with:
+          name: calendar
+          path: incoming
+      - env:
+          DATA: ${{ needs.render.outputs.snapshot }}
+        run: |
+          set -eu
+          test -n "$DATA" || exit 0
+          echo "$DATA" | base64 -d > "$RUNNER_TEMP/stats.json"
+          node .trace/profile.mjs refresh --offline --snapshot "$RUNNER_TEMP/stats.json"
+          if test -f incoming/chart-light.svg && test -f incoming/chart-dark.svg && python3 .trace/verify.py incoming/chart-{light,dark}.svg; then
+            cp incoming/chart-{light,dark}.svg assets/trace/
+            if node -e "process.exit(require('./.trace/profile.json').graph==='activity'?0:1)"; then
+              for t in light dark; do cp "incoming/chart-$t.svg" "assets/trace/chart-mobile-$t.svg"; done
+            fi
+          fi
+          if test -f incoming/snake-light.svg && test -f incoming/snake-dark.svg && python3 .trace/verify.py incoming/snake-{light,dark}.svg; then
+            cp incoming/snake-{light,dark}.svg assets/trace/
+          fi
+          node .trace/profile.mjs validate --offline
+          for f in assets/trace/{activity.json,{chart,chart-mobile,snake}-{light,dark}{,-still}.svg}; do
+            if test -f "$f"; then git add -- "$f"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public profile activity'
+          git push origin "HEAD:$GITHUB_REF"
